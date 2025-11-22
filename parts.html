@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parts | Bike Parts Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page Banner Styles */
+    .page-banner {
+      padding-top: 100px;
+      height: 50vh;
+      background: linear-gradient(rgba(252, 251, 251, 0), rgba(0, 0, 0, 0.995)),
+                  url('http://i.nextmedia.com.au/News/newbikeday-4.jpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      flex-direction: column;
+    }
+
+    .page-banner h2 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .page-banner p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cart-btn {
+      min-width: 140px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo">Bike Parts Shop</div>
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <nav id="navbar">
+        <a href="index.html">Home</a>
+        <a href="parts.html" class="active">Parts</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="banner-content">
+      <h2>Explore Our Premium Bike Parts</h2>
+      <p>Top-quality components for mountain, road, and hybrid bikes.</p>
+    </div>
+  </section>
+
+  <!-- Parts Section -->
+  <section class="parts-section">
+    <h2 class="section-title">Our Best-Selling Parts</h2>
+    <div class="parts-container">
+      <!-- Example Part -->
+      <div class="part" data-name="Bike Chain" data-price="1250">
+        <img src="https://cdn11.bigcommerce.com/s-9vkjq73s/images/stencil/2048x2048/products/1007/6528/TF-CH4099__74318.1482297658.jpg?c=2" alt="Bike Chain">
+        <div class="part-info">
+          <h3>Bike Chain</h3>
+          <p>Durable steel chain for smooth shifting and long-lasting performance.</p>
+          <button class="cart-btn">Add to Cart - ₱1250</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Mountain Tire" data-price="2500">
+        <img src="https://emountainbikekings.com/wp-content/uploads/2023/01/emtb-bike-tyres.jpg" alt="Mountain Tire">
+        <div class="part-info">
+          <h3>Mountain Tire</h3>
+          <p>High-traction tire built for off-road control and durability.</p>
+          <button class="cart-btn">Add to Cart - ₱2500</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Handlebar" data-price="2000">
+        <img src="https://bikexchange.com/wp-content/uploads/2021/12/riserbarhandlebar.png" alt="Handlebar">
+        <div class="part-info">
+          <h3>Handlebar</h3>
+          <p>Lightweight aluminum handlebar for enhanced control and comfort.</p>
+          <button class="cart-btn">Add to Cart - ₱2000</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Disc Brake System" data-price="4000">
+        <img src="https://keyassets.timeincuk.net/inspirewp/live/wp-content/uploads/sites/11/2022/05/trp_g_spec.jpg" alt="Disc Brake System">
+        <div class="part-info">
+          <h3>Disc Brake</h3>
+          <p>Superior braking power and performance in all weather conditions.</p>
+          <button class="cart-btn">Add to Cart - ₱4000</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Comfort Bike Seat" data-price="1750">
+        <img src="https://d1nymbkeomeoqg.cloudfront.net/photos/28/59/407416_2794_XL.jpg" alt="Bike Seat">
+        <div class="part-info">
+          <h3>Comfort Bike Seat</h3>
+          <p>Ergonomic saddle design for extra comfort on long rides.</p>
+          <button class="cart-btn">Add to Cart - ₱1750</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Alloy Pedals" data-price="1000">
+        <img src="https://cf.shopee.co.th/file/0dd9e543048121e119d6cf0c44a538eb" alt="Pedals">
+        <div class="part-info">
+          <h3>Alloy Pedals</h3>
+          <p>Durable, anti-slip pedals built for maximum grip and safety.</p>
+          <button class="cart-btn">Add to Cart - ₱1000</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Rider Helmet" data-price="2250">
+        <img src="https://i5.walmartimages.com/asr/acb3d3bb-6aa8-4f78-b628-db30c08c44c5.55b7c9f9b7ff45fc24a9a5070219da54.jpeg" alt="Bike Helmet">
+        <div class="part-info">
+          <h3>Rider Helmet</h3>
+          <p>Lightweight and stylish helmet with advanced impact protection.</p>
+          <button class="cart-btn">Add to Cart - ₱2250</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Bottle Holder" data-price="750">
+        <img src="https://m.media-amazon.com/images/I/61q8HqTUMuL._AC_SL1500_.jpg" alt="Bottle Holder">
+        <div class="part-info">
+          <h3>Bottle Holder</h3>
+          <p>Sturdy and easy-to-access bottle cage for hydration on the go.</p>
+          <button class="cart-btn">Add to Cart - ₱750</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Bike Pump" data-price="1500">
+        <img src="https://bikepackersmagazine.com/wp-content/uploads/2020/08/topeak-bicycle-pumps.jpg" alt="Bike Pump">
+        <div class="part-info">
+          <h3>Bike Pump</h3>
+          <p>Compact and powerful pump for easy tire inflation on the road.</p>
+          <button class="cart-btn">Add to Cart - ₱1500</button>
+        </div>
+      </div>
+
+      <div class="part" data-name="Chain Lubricant" data-price="600">
+        <img src="https://i5.walmartimages.com/seo/Bike-Chain-Lube-Bike-Chain-and-Cable-Lubricant-Pure-Synthetic-Oil-for-All-Bikes-Reduces-Friction-and-Wear-Corrosion-and-Rust-Protection-60ml_a7e361cc-b19c-41ff-ae16-34adf9375ca3.f1647c4e8283fb4362cecbf87b5ffbe6.jpeg" alt="Chain Lubricant">
+        <div class="part-info">
+          <h3>Chain Lubricant</h3>
+          <p>Keeps your bike chain smooth and prevents wear and tear.</p>
+          <button class="cart-btn">Add to Cart - ₱600</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <h3>Bike Parts Shop</h3>
+        <p>Your trusted source for premium cycling components.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="parts.html" class="active">Parts</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2025 Bike Parts System. All Rights Reserved</div>
+  </footer>
+
+  <!-- JS for cart -->
+  <script>
+   const buttons = document.querySelectorAll(".cart-btn");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const part = btn.closest(".part");
+    const name = part.getAttribute("data-name");
+    const price = part.getAttribute("data-price");
+    const image = part.querySelector("img").src; // get image URL
+
+    // Get current cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Add new item including image
+    cart.push({ name, price, image });
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Provide feedback
+    btn.textContent = "Added ✔";
+    btn.disabled = true;
+
+    setTimeout(() => {
+      btn.textContent = `Add to Cart - ₱${price}`;
+      btn.disabled = false;
+    }, 1500);
+  });
+});
+
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('navbar');
+    toggle.addEventListener('click', () => nav.classList.toggle('active'));
+  </script>
+</body>
+</html>

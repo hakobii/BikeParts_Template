@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Bike Parts Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  /* ================== CART PAGE REDESIGN ================== */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fefefe; /* light gray-blue background */
+    margin: 0;
+    padding: 0;
+    color: #022cff;
+  }
+
+  .cart-container {
+    max-width: 1000px;
+    margin: 80px auto 60px;
+    padding: 0 20px;
+  }
+
+  .cart-container h2 {
+    text-align: center;
+    font-size: 2.2em;
+    margin-bottom: 40px;
+    color: #000000; /* dark blue-gray */
+    font-weight: 700;
+  }
+
+  .cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 5px solid #0202f7; /* blue accent */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.929);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cart-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(8, 8, 8, 0.416);
+  }
+
+  .cart-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background-color: #e1e4e8; /* neutral placeholder background */
+  }
+
+  .item-info {
+    flex: 1;
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .item-info h3 {
+    margin: 0 0 5px;
+    font-size: 1.3em;
+    color: #121313; /* dark text */
+  }
+
+  .item-info p {
+    margin: 0;
+    font-size: 1em;
+    color: #020202; /* gray for price text */
+  }
+
+  .item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .remove-btn {
+    background-color: transparent;
+    color: #000000; /* red accent */
+    border: 2px solid #000000;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .remove-btn:hover {
+    background-color: #148600;
+    color: #fff;
+  }
+
+  /* ================== Total Box ================== */
+  .total-box {
+    max-width: 300px;
+    margin-left: auto;
+    margin-top: 30px;
+    padding: 15px 20px;
+    background-color: #020202;
+    border-radius: 12px;
+    border: 1px solid #0a0a0a; /* blue accent */
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #f4f7fa;
+    text-align: center;
+  }
+
+  .checkout-btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 25px auto;
+    background-color: #090909; /* primary blue */
+    color: white;
+    padding: 14px 0;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .checkout-btn:hover {
+    background-color: #009b1a; /* darker blue */
+  }
+
+  .empty-cart {
+    text-align: center;
+    font-size: 1.3em;
+    color: #000000; /* light gray */
+    margin-top: 50px;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #0b0b0b; /* dark footer */
+    color: #ecf0f1; /* light text */
+    padding: 40px 20px 20px;
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  .footer-info h3 {
+    margin: 0 0 10px;
+  }
+
+  .footer-links a {
+    color: #ecf0f1;
+    margin-right: 15px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-copy {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #bdc3c7;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .cart-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .item-actions {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    .cart-item img {
+      width: 100%;
+      height: auto;
+    }
+
+    .total-box {
+      width: 100%;
+      text-align: center;
+    }
+
+    .checkout-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo">Bike Parts Shop</div>
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <nav id="navbar">
+        <a href="index.html">Home</a>
+        <a href="parts.html">Parts</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html" class="active">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Cart Section -->
+  <section class="cart-container">
+    <h2>Your Shopping Cart</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="total-box" id="cart-total">₱0</div>
+    <button class="checkout-btn" id="checkout-btn">Checkout</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <h3>Bike Parts Shop</h3>
+        <p>Your trusted source for premium cycling components.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="parts.html">Parts</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html" class="active">Cart</a>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2025 Bike Parts System. All Rights Reserved</div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const cartContainer = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cartContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+        cartTotalEl.textContent = '₱0';
+        checkoutBtn.style.display = 'none';
+        return;
+      }
+
+      checkoutBtn.style.display = 'block';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += parseFloat(item.price);
+        const cartItem = document.createElement('div');
+        cartItem.classList.add('cart-item');
+
+        const imageSrc = item.image && item.image !== '' ? item.image : 'https://via.placeholder.com/120';
+
+        cartItem.innerHTML = `
+          <img src="${imageSrc}" alt="${item.name}">
+          <div class="item-info">
+            <h3>${item.name}</h3>
+            <p>Price: ₱${parseFloat(item.price).toLocaleString()}</p>
+          </div>
+          <div class="item-actions">
+            <button class="remove-btn" data-index="${index}">Remove</button>
+          </div>
+        `;
+
+        cartContainer.appendChild(cartItem);
+      });
+
+      cartTotalEl.textContent = `Total: ₱${total.toLocaleString()}`;
+
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = btn.getAttribute('data-index');
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCart();
+        });
+      });
+    }
+
+    renderCart();
+
+    checkoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('cart');
+      alert('Thank you for your purchase!');
+      renderCart();
+    });
+
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('navbar');
+    toggle.addEventListener('click', () => nav.classList.toggle('active'));
+  </script>
+</body>
+</html>

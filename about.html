@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Bike Parts Shop</title>
+  <!-- Make sure style.css is in the same folder as this file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo">Bike Parts Shop</div>
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <nav id="navbar">
+        <a href="index.html">Home</a>
+        <a href="parts.html">Parts</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-section" style="padding:80px 20px; max-width:1100px; margin:auto;">
+    <h2 class="section-title" style="text-align:center; margin-bottom:40px;">About Bike Parts Shop</h2>
+    
+    <div style="display:flex; flex-wrap:wrap; gap:40px; align-items:center; justify-content:center;">
+      <div style="flex:1; min-width:300px;">
+        <img src="https://cdn.dribbble.com/userupload/13569966/file/original-cbd36681ab32ab6464f7972e8248680d.jpg?resize=400x400" 
+             alt="Bike Shop" 
+             style="width:100%; border-radius:10px; box-shadow:0 4px 8px rgba(14, 14, 14, 0.952);">
+      </div>
+
+      <div style="flex:1; min-width:300px;">
+        <h3 style="margin-bottom:20px; color:#000000;">Who We Are</h3>
+        <p style="font-size:1.1em; color:#000000; line-height:1.6;">
+          Bike Parts System is your trusted source for premium cycling components and accessories. 
+          We provide high-quality parts for mountain, road, and hybrid bikes. Our mission is to 
+          keep every cyclist riding safely and comfortably with durable, reliable bike parts.
+        </p>
+
+        <h3 style="margin-top:30px; margin-bottom:20px; color:#000000;">Why Choose Us?</h3>
+        <ul style="list-style-type:disc; padding-left:20px; color:#000000; line-height:1.6;">
+          <li>Top-quality components for all types of bikes.</li>
+          <li>Expert advice and customer support.</li>
+          <li>Fast shipping and hassle-free returns.</li>
+          <li>Trusted by cyclists worldwide.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <h3>Bike Parts Shop</h3>
+        <p>Your trusted source for premium cycling components.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="parts.html">Parts</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2025 Bike Parts System. All Rights Reserved</div>
+  </footer>
+
+  <!-- Script for mobile menu -->
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('navbar');
+    toggle.addEventListener('click', () => nav.classList.toggle('active'));
+  </script>
+</body>
+</html>
